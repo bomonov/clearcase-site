@@ -1,0 +1,10 @@
+sku	fnsku	asin	product-name	condition	your-price	mfn-listing-exists	mfn-fulfillable-quantity	afn-listing-exists	afn-warehouse-quantity	afn-fulfillable-quantity	afn-unsellable-quantity	afn-reserved-quantity	afn-total-quantity	per-unit-volume	afn-inbound-working-quantity	afn-inbound-shipped-quantity	afn-inbound-receiving-quantity	afn-researching-quantity	afn-reserved-future-supply	afn-future-supply-buyable	afn-fc-transfer-quantity	afn-onhand-buyable-quantity	store
+NW-TOWEL-4-GRY	X00EXAMP01	B0EXAMPL01	Northwind Cotton Bath Towel, Set of 4, Grey	New	24.99	No		Yes	168	150	6	12	218	0.04	0	50	0	0	0	0	0	150	
+NW-TOWEL-4-WHT	X00EXAMP02	B0EXAMPL02	Northwind Cotton Bath Towel, Set of 4, White	New	24.99	No		Yes	87	80	2	5	87	0.04	0	0	0	0	0	0	0	80	
+NW-BOARD-LG	X00EXAMP03	B0EXAMPL03	Northwind Bamboo Cutting Board Large	New	18.50	No		Yes	43	40	0	3	43	0.04	0	0	0	0	0	0	0	40	
+NW-BOARD-LG-2	X00EXAMP13	B0EXAMPL03	Northwind Bamboo Cutting Board Large	New	18.50	No		Yes	5	5	0	0	5	0.04	0	0	0	0	0	0	0	5	
+NW-JAR-32	X00EXAMP04	B0EXAMPL04	Northwind Glass Storage Jar 32 oz	New	12.75	No		Yes	134	120	4	10	158	0.04	24	0	0	0	0	0	0	120	
+NW-RUNNER-72	X00EXAMP05	B0EXAMPL05	Northwind Linen Table Runner 72 in	New	21.00	No		Yes	0	0	0	0	0	0.04	0	0	0	0	0	0	0	0	
+NW-SOAPDISH	X00EXAMP06	B0EXAMPL06	Northwind Ceramic Soap Dish	New	9.95	Yes	14	Yes	31	30	1	0	31	0.04	0	0	0	0	0	0	0	30	
+NW-WHISK	X00EXAMP07	B0EXAMPL07	Northwind Stainless Steel Whisk	New	7.50	No		Yes	24	22	0	2	36	0.04	0	0	12	0	0	0	0	22	
+NW-BASKET	X00EXAMP08	B0EXAMPL08	Northwind Woven Laundry Basket	New	34.00	No		Yes	10	9	0	1	10	0.04	0	0	0	0	0	0	0	9	

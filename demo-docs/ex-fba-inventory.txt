@@ -1,0 +1,6 @@
+sku	fnsku	asin	product-name	condition	your-price	mfn-listing-exists	mfn-fulfillable-quantity	afn-listing-exists	afn-warehouse-quantity	afn-fulfillable-quantity	afn-unsellable-quantity	afn-reserved-quantity	afn-total-quantity	per-unit-volume	afn-inbound-working-quantity	afn-inbound-shipped-quantity	afn-inbound-receiving-quantity	afn-researching-quantity	afn-reserved-future-supply	afn-future-supply-buyable	afn-fc-transfer-quantity	afn-onhand-buyable-quantity	store
+BW-LT220	X00EXAMP21	B0EXAMPL21	Northwind LED Desk Lamp, 3 Colour Modes, USB-C	New	29.99	No		Yes	96	84	3	9	96	0.04	0	0	0	0	0	0	0	84	
+BW-RL105	X00EXAMP22	B0EXAMPL22	Northwind Rechargeable Reading Light, Clip-On	New	16.50	No		Yes	30	26	0	4	30	0.04	0	0	0	0	0	0	0	26	
+NW-BOARD-LG	X00EXAMP23	B0EXAMPL23	Northwind Bamboo Cutting Board Large	New	18.50	No		Yes	43	40	0	3	43	0.04	0	0	0	0	0	0	0	40	
+NW-JAR-32	X00EXAMP24	B0EXAMPL24	Northwind Glass Storage Jar 32 oz	New	12.75	No		Yes	134	120	4	10	158	0.04	0	24	0	0	0	0	0	120	
+NW-SOAPDISH	X00EXAMP25	B0EXAMPL25	Northwind Ceramic Soap Dish	New	9.95	No		Yes	31	30	1	0	31	0.04	0	0	0	0	0	0	0	30	

@@ -1,0 +1,98 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R /Annots [8 0 R 9 0 R] >>
+endobj
+4 0 obj
+<<  /Length 2157 >>
+stream
+0.78 0.16 0.16 rg BT /F2 10 Tf 50 806 Td (SAMPLE \267 NOT A REAL INVOICE) Tj ET 0 g
+BT /F2 14 Tf 50 774 Td (Shenzhen Brightway Lighting Co., Ltd.) Tj ET
+BT /F1 9 Tf 50 758 Td (Unit 1203, Building 5, Xixiang Industrial Park, Bao'an District, Shenzhen 518101, China) Tj ET
+BT /F1 10 Tf 50 744 Td (Tel: +86 755 555 0188) Tj ET
+BT /F1 10 Tf 50 730 Td (Email: sales@brightway-lighting.example) Tj ET
+BT /F1 10 Tf 50 716 Td (Web: www.brightway-lighting.example) Tj ET
+0.14 0.23 0.39 rg BT /F2 20 Tf 50 672 Td (COMMERCIAL INVOICE) Tj ET 0 g
+BT /F1 10 Tf 50 644 Td (Invoice No.: BW-INV-26-1042) Tj ET
+BT /F1 10 Tf 50 630 Td (Invoice Date: 2026-10-12) Tj ET
+BT /F1 10 Tf 50 616 Td (Payment Terms: T/T in advance) Tj ET
+0.14 0.23 0.39 RG 1.5 w 50 600 m 545 600 l S
+BT /F2 9 Tf 50 584 Td (BILL TO) Tj ET
+BT /F1 10 Tf 50 570 Td (Northwind Home Goods LLC) Tj ET
+BT /F1 10 Tf 50 556 Td (1840 W Fulton Market, Suite 300) Tj ET
+BT /F1 10 Tf 50 542 Td (Chicago, IL 60607, United States) Tj ET
+0.14 0.23 0.39 rg 50 496 495 18 re f 0 g
+1 1 1 rg BT /F2 9 Tf 54 501 Td (No.) Tj ET 0 g
+1 1 1 rg BT /F2 9 Tf 84 501 Td (Description) Tj ET 0 g
+1 1 1 rg BT /F2 9 Tf 282 501 Td (Model No.) Tj ET 0 g
+1 1 1 rg BT /F2 9 Tf 352 501 Td (Quantity) Tj ET 0 g
+1 1 1 rg BT /F2 9 Tf 412 501 Td (Unit Price) Tj ET 0 g
+1 1 1 rg BT /F2 9 Tf 474 501 Td (Amount \(USD\)) Tj ET 0 g
+BT /F1 9 Tf 54 480 Td (1) Tj ET
+BT /F1 9 Tf 84 480 Td (LED Desk Lamp, 3 colour modes, USB-C) Tj ET
+BT /F1 9 Tf 282 480 Td (BW-LT220) Tj ET
+BT /F1 9 Tf 352 480 Td (300 pcs) Tj ET
+BT /F1 9 Tf 412 480 Td (11.40) Tj ET
+BT /F1 9 Tf 474 480 Td (3,420.00) Tj ET
+0.8 0.82 0.86 RG 0.75 w 50 472 m 545 472 l S
+BT /F1 10 Tf 400 450 Td (Subtotal: USD 3,420.00) Tj ET
+BT /F1 10 Tf 400 436 Td (Freight: USD 0.00) Tj ET
+BT /F2 10 Tf 400 422 Td (Total: USD 3,420.00) Tj ET
+BT /F1 10 Tf 50 392 Td (PAID. Payment received in full by bank transfer on 2026-10-15. Ref 261042.) Tj ET
+BT /F1 8 Tf 50 60 Td (Bank: Example Harbour Bank, Shenzhen Branch. This sample document is computer generated. All names are made up.) Tj ET
+0.96 0.82 0.82 rg BT /F2 30 Tf 0.8192 0.5736 -0.5736 0.8192 95 250 Tm (SAMPLE \267 NOT A REAL INVOICE) Tj ET 0 g
+
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Title (Sample invoice BW-INV-26-1042) /Creator (Brightway Billing 4.2 \(sample\)) /Producer (TCPDF 6.6.2 \(http://www.tcpdf.org\)) /CreationDate (D:20261012233000+08'00') /ModDate (D:20261012233000+08'00') >>
+endobj
+8 0 obj
+<< /Type /Annot /Subtype /FreeText /Rect [50 340 300 362] /Contents (This line is the product named in the notice) /DA (/Helv 10 Tf 0 g) /F 4 /P 3 0 R /AP << /N 10 0 R >> >>
+endobj
+9 0 obj
+<< /Type /Annot /Subtype /Square /Rect [398 416 548 494] /C [0 0 0] /IC [0 0 0] /BS << /W 1 >> /F 4 /P 3 0 R /AP << /N 11 0 R >> >>
+endobj
+10 0 obj
+<< /Type /XObject /Subtype /Form /BBox [0 0 250 22] /Resources << /Font << /Helv 5 0 R >> >> /Length 105 >>
+stream
+1 1 0.8 rg 0 0 250 22 re f 0 g BT /Helv 10 Tf 4 7 Td (This line is the product named in the notice) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /XObject /Subtype /Form /BBox [0 0 150 78] /Length 19 >>
+stream
+0 g 0 0 150 78 re f
+endstream
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000279 00000 n 
+0000002489 00000 n 
+0000002586 00000 n 
+0000002688 00000 n 
+0000002916 00000 n 
+0000003105 00000 n 
+0000003252 00000 n 
+0000003499 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R /Info 7 0 R /ID [<2CB2D8AA5BB5E83CC2BCB986B5BB8910> <2CB2D8AA5BB5E83CC2BCB986B5BB8910>] >>
+startxref
+3618
+%%EOF

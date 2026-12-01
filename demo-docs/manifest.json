@@ -1,0 +1,122 @@
+[
+  {
+    "file": "good-invoice.pdf",
+    "title": "Commercial invoice (paid)",
+    "purpose": "Paid commercial invoice that passes every rule.",
+    "expected": {
+      "docType": "invoice",
+      "date": "2026-10-12",
+      "supplierName": "Shenzhen Brightway Lighting Co., Ltd.",
+      "supplierPhone": "+86 755 555 0188",
+      "supplierWebsite": "www.brightway-lighting.example",
+      "buyerName": "Northwind Home Goods LLC",
+      "productIds": "BW-LT220",
+      "quantity": "300"
+    }
+  },
+  {
+    "file": "proforma.pdf",
+    "title": "Pro forma invoice",
+    "purpose": "Complete but a pro forma invoice (a quote), which does not count as proof of purchase.",
+    "expected": {
+      "docType": "proforma",
+      "date": "2026-11-03",
+      "supplierName": "Shenzhen Brightway Lighting Co., Ltd.",
+      "supplierPhone": "+86 755 555 0188",
+      "supplierWebsite": "www.brightway-lighting.example",
+      "buyerName": "Northwind Home Goods LLC",
+      "productIds": "BW-LT220",
+      "quantity": "200"
+    }
+  },
+  {
+    "file": "old-invoice.pdf",
+    "title": "Old invoice (over 365 days)",
+    "purpose": "Paid invoice dated more than 365 days before the 2026-11-29 notice.",
+    "expected": {
+      "docType": "invoice",
+      "date": "2025-08-14",
+      "supplierName": "Shenzhen Brightway Lighting Co., Ltd.",
+      "supplierPhone": "+86 755 555 0188",
+      "supplierWebsite": "www.brightway-lighting.example",
+      "buyerName": "Northwind Home Goods LLC",
+      "productIds": "BW-LT220",
+      "quantity": "250"
+    }
+  },
+  {
+    "file": "buyer-name-mismatch.pdf",
+    "title": "Buyer name mismatch",
+    "purpose": "Buyer is \"Northwind Home Goods\" without \"LLC\", so it does not match the business name exactly.",
+    "expected": {
+      "docType": "invoice",
+      "date": "2026-09-21",
+      "supplierName": "Shenzhen Brightway Lighting Co., Ltd.",
+      "supplierPhone": "+86 755 555 0188",
+      "supplierWebsite": "www.brightway-lighting.example",
+      "buyerName": "Northwind Home Goods",
+      "productIds": "BW-LT220",
+      "quantity": "150"
+    }
+  },
+  {
+    "file": "missing-contact.pdf",
+    "title": "Missing supplier contact",
+    "purpose": "Supplier website and phone number are missing.",
+    "expected": {
+      "docType": "invoice",
+      "date": "2026-08-30",
+      "supplierName": "Shenzhen Brightway Lighting Co., Ltd.",
+      "supplierPhone": null,
+      "supplierWebsite": null,
+      "buyerName": "Northwind Home Goods LLC",
+      "productIds": "BW-LT220",
+      "quantity": "120"
+    }
+  },
+  {
+    "file": "short-quantity.pdf",
+    "title": "Second product, short quantity",
+    "purpose": "Good invoice for a second product, but only 40 units.",
+    "expected": {
+      "docType": "invoice",
+      "date": "2026-10-27",
+      "supplierName": "Shenzhen Brightway Lighting Co., Ltd.",
+      "supplierPhone": "+86 755 555 0188",
+      "supplierWebsite": "www.brightway-lighting.example",
+      "buyerName": "Northwind Home Goods LLC",
+      "productIds": "BW-RL105",
+      "quantity": "40"
+    }
+  },
+  {
+    "file": "retail-receipt.pdf",
+    "title": "Retail store receipt",
+    "purpose": "A till receipt from a retail store, with no buyer business name.",
+    "expected": {
+      "docType": "receipt",
+      "date": "2026-11-15",
+      "supplierName": "Maple Lane Home Store Inc.",
+      "supplierPhone": "+1 847 555 0119",
+      "supplierWebsite": "www.maplelanehome.example",
+      "buyerName": null,
+      "productIds": null,
+      "quantity": null
+    }
+  },
+  {
+    "file": "brand-loa.pdf",
+    "title": "Letter of authorization",
+    "purpose": "A brand letter of authorization, which is not an invoice.",
+    "expected": {
+      "docType": null,
+      "date": "2026-06-01",
+      "supplierName": "Lumen & Oak Company",
+      "supplierPhone": "+1 503 555 0173",
+      "supplierWebsite": "www.lumenandoak.example",
+      "buyerName": null,
+      "productIds": null,
+      "quantity": null
+    }
+  }
+]
