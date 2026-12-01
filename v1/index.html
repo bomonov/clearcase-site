@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClearCase (version one): Amazon notice and invoice check</title>
+<style>
+:root{--a:#8C1D40;--ok:#1e7d3a;--bad:#b3261e;--warn:#a15c00;--bg:#f6f6f8}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:#1d1d1f;line-height:1.45}
+header{background:#fff;border-bottom:1px solid #e3e3e8;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header b{font-size:18px;color:var(--a)}header small{color:#666}
+main{max-width:860px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid #e3e3e8;border-radius:12px;padding:16px;margin:14px 0}
+h2{margin:0 0 8px;font-size:17px}.step{display:inline-block;background:var(--a);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;line-height:24px;font-size:13px;margin-right:6px}
+textarea,input,select{width:100%;padding:9px;border:1px solid #cfcfd6;border-radius:8px;font:inherit}textarea{min-height:110px}
+label{display:block;font-size:13px;color:#444;margin:8px 0 3px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:620px){.row{grid-template-columns:1fr}}
+button{background:var(--a);color:#fff;border:0;border-radius:8px;padding:10px 14px;font:inherit;cursor:pointer;margin-top:10px}
+button.ghost{background:#fff;color:var(--a);border:1px solid var(--a)}
+.res{margin-top:12px}.pill{display:inline-block;font-size:12px;border-radius:999px;padding:2px 8px;margin-right:6px;color:#fff}
+.pass{background:var(--ok)}.fail{background:var(--bad)}.chk{background:var(--warn)}
+ul{margin:6px 0 6px 18px;padding:0}li{margin:4px 0}
+.note{font-size:13px;color:#555}.box{background:#fafafa;border:1px dashed #cfcfd6;border-radius:8px;padding:10px;white-space:pre-wrap;font-size:14px}
+.lang{display:flex;gap:6px;flex-wrap:wrap}.lang button{margin:0;padding:6px 10px}
+.disclaimer{font-size:12px;color:#666;border-top:1px solid #e3e3e8;margin-top:20px;padding-top:10px}
+.score{font-size:28px;font-weight:700}
+</style></head><body>
+<header><div><b>ClearCase</b> <small>version one · class prototype (HDA 294)</small></div><small>No login · nothing leaves your browser · you submit everything yourself</small></header>
+<main>
+
+<div class="card"><h2><span class="step">1</span>Paste your Amazon notice</h2>
+<p class="note"><b>Which text?</b> Paste the full message from Account Health (the one with the Appeal button). If the email says more, paste both. Store names, ASINs, order numbers and emails are hidden automatically before anything is shown. Or try a sample:</p>
+<div class="lang"><button class="ghost" onclick="sample('auth')">Sample: authenticity</button><button class="ghost" onclick="sample('toy')">Sample: toy safety</button><button class="ghost" onclick="sample('id')">Sample: identity</button></div>
+<textarea id="notice" placeholder="Paste the notice text here"></textarea>
+<label>Explain it in</label>
+<select id="lang"><option value="en">English</option><option value="ru">Русский</option><option value="uz">O'zbekcha</option><option value="zh">中文</option></select>
+<button onclick="decode()">Explain this notice</button>
+<div id="decoded" class="res"></div></div>
+
+<div class="card" style="border-left:4px solid var(--ok)"><b>What leaves your computer: nothing.</b> <span class="note">Everything on this page runs in your browser. No upload, no account, no server. Amazon lets you hide prices on invoices, so hide them before you use any tool, including this one.</span></div>
+
+<div class="card"><h2><span class="step">2</span>Can documents fix this?</h2>
+<p class="note">Answer honestly. Some cases can't be fixed with paperwork, and sending documents anyway can make the next review harder.</p>
+<div class="row">
+<div><label>Where did you buy these products?</label><select id="src"><option value="brand">Directly from the brand or manufacturer</option><option value="auth">Authorized distributor (can show it)</option><option value="whole">A big wholesaler or distributor, and I believe they're legit</option><option value="unsure">I don't know if my supplier is authorized</option><option value="retail">Retail stores or online shops (arbitrage)</option><option value="liq">Liquidation, auction, or unknown</option></select></div>
+<div><label>Does the notice mention any of these?</label><select id="flag"><option value="none">None of these</option><option value="ip">A rights owner / trademark / IP complaint</option><option value="rel">Related accounts</option><option value="s3">Section 3, fraud, or deceptive activity</option><option value="many">I've already been rejected 3+ times</option></select></div>
+</div>
+<button onclick="fixable()">Check if documents can fix it</button>
+<div id="fixres" class="res"></div></div>
+<div class="card" id="invCard"><h2><span class="step">3</span>Check your invoice against Amazon's rules</h2>
+<p class="note">Copy exactly what is printed on the invoice, not what you hope it says. If a field isn't on the invoice, leave it empty. Next version: the invoice is read for you, inside your browser.</p><p class="note"><b>Pro forma</b> = a quote or estimate sent before you paid. Amazon wants the final invoice for goods you actually paid for. <b>Units sold + stock</b> = how many of this product you sold in the last 365 days plus what's at Amazon and in your warehouse now (from your Seller Central sales and inventory reports).</p>
+<div class="row">
+<div><label>Document type</label><select id="dtype"><option value="invoice">Paid supplier invoice</option><option value="proforma">Pro forma / quote</option><option value="receipt">Retail store receipt</option><option value="self">Invoice I made myself</option></select></div>
+<div><label>File type</label><select id="ftype"><option>PDF</option><option>JPG</option><option>PNG</option><option>GIF</option><option>Word / Excel</option></select></div>
+<div><label>Notice date</label><input id="ndate" type="date"></div>
+<div><label>Invoice date</label><input id="idate" type="date"></div>
+<div><label>Supplier name</label><input id="sname" placeholder="e.g. Shenzhen Home Goods Co."></div>
+<div><label>Supplier phone</label><input id="sphone"></div>
+<div><label>Supplier address</label><input id="saddr"></div>
+<div><label>Supplier website</label><input id="sweb"></div>
+<div><label>Buyer name printed on invoice (copy it exactly)</label><input id="buyer"></div>
+<div><label>Your business name in Seller Central</label><input id="acct"></div>
+<div><label>Product identifier on invoice (UPC, model, etc.)</label><input id="pid"></div>
+<div><label>File size (MB)</label><input id="fsize" type="number" step="0.1" value="1"></div>
+<div><label>Units on invoice for this product</label><input id="qinv" type="number"></div>
+<div><label>Units sold last 365 days + units in stock</label><input id="qsold" type="number"></div>
+</div>
+<label><input type="checkbox" id="edited" style="width:auto"> I changed something on this invoice other than hiding prices</label>
+<label><input type="checkbox" id="brand" style="width:auto"> I bought from a distributor or wholesaler (not the brand itself)</label>
+<label><input type="checkbox" id="loa" style="width:auto"> I have a letter of authorization (LOA) from the brand</label>
+<button onclick="checkInv()">Check my invoice</button>
+<div id="invres" class="res"></div></div>
+
+<div class="card"><h2><span class="step">4</span>Draft your response and supplier request</h2>
+<p class="note">Drafts only. Read every word, fix anything that isn't true, and submit it yourself in Seller Central.</p>
+<label>What happened, in your own words (any language)</label>
+<textarea id="story" placeholder="e.g. A customer said the item looked different. We bought it from our regular distributor..."></textarea>
+<button onclick="draft()">Draft response</button> <button class="ghost" onclick="supplier()">Draft supplier request</button>
+<div id="draftres" class="res"></div></div>
+
+<div class="disclaimer">ClearCase is a student prototype for ASU HDA 294. It is not legal advice and is not affiliated with Amazon. It never submits anything, never edits or creates documents, and does not store your data. If your case involves related accounts, Section 3, fraud, or repeated rejections, talk to an experienced consultant or lawyer. Rules are based on Amazon's published invoice requirements (Seller Central help page GDQ9K277NYP6WNEW), last checked Nov 2026.</div>
+</main>
+<script>
+const T={
+auth:{title:{en:"Authenticity / supply-chain check",ru:"Проверка подлинности / цепочки поставок",uz:"Haqiqiylik / ta'minot zanjiri tekshiruvi",zh:"真实性/供应链审核"},
+ means:{en:"Amazon wants proof that your products are genuine and came from a real, traceable supplier. This is a request for documents, not a final decision.",
+ ru:"Amazon хочет доказательство, что ваш товар подлинный и куплен у реального поставщика. Это запрос документов, а не окончательное решение.",
+ uz:"Amazon mahsulotingiz asl ekanini va haqiqiy yetkazib beruvchidan sotib olinganini isbotlashingizni so'rayapti. Bu yakuniy qaror emas, hujjat so'rovi.",
+ zh:"亚马逊要求您证明商品是正品,并且来自真实、可追溯的供应商。这是文件要求,不是最终决定。"},
+ docs:["Paid supplier invoices from the last 365 days","Supplier name, phone, address and website on each invoice","Quantities that cover units sold plus stock for each product","A letter of authorization (LOA) from the brand if you bought from a distributor"]},
+toy:{title:{en:"Children's product / toy safety documents",ru:"Документы безопасности детских товаров",uz:"Bolalar mahsulotlari xavfsizligi hujjatlari",zh:"儿童产品/玩具安全文件"},
+ means:{en:"Amazon needs safety paperwork before this toy can stay listed. Since late 2025 these documents usually go through an Amazon-approved testing provider, not a direct upload.",
+ ru:"Amazon требует документы безопасности, чтобы товар оставался в продаже. С конца 2025 года их обычно подают через одобренную Amazon лабораторию.",
+ uz:"Bu o'yinchoq sotuvda qolishi uchun Amazon xavfsizlik hujjatlarini talab qilmoqda. 2025 yil oxiridan beri ular odatda Amazon tasdiqlagan laboratoriya orqali topshiriladi.",
+ zh:"该玩具需要安全文件才能继续销售。自2025年底起,这些文件通常需通过亚马逊认可的检测机构提交。"},
+ docs:["Children's Product Certificate (CPC) with every required field","Test report from a CPSC-accepted lab, issued within the last 12 months","Files not password-protected, in English","Submitted through the approved testing provider shown in Account Health"]},
+id:{title:{en:"Seller identity verification",ru:"Проверка личности продавца",uz:"Sotuvchi shaxsini tasdiqlash",zh:"卖家身份验证"},
+ means:{en:"Amazon needs to confirm who owns this account. Details must match your registration exactly. The video call usually happens only once, so prepare first.",
+ ru:"Amazon должен подтвердить владельца аккаунта. Данные должны точно совпадать с регистрацией. Видеозвонок обычно бывает один раз, подготовьтесь заранее.",
+ uz:"Amazon akkaunt egasini tasdiqlashi kerak. Ma'lumotlar ro'yxatdan o'tgandagi bilan aynan mos bo'lishi shart. Video qo'ng'iroq odatda bir marta bo'ladi, oldindan tayyorlaning.",
+ zh:"亚马逊需要确认账户所有人。信息必须与注册信息完全一致。视频验证通常只有一次机会,请提前准备。"},
+ docs:["Government photo ID used at registration","Bank or credit card statement issued within 180 days","Account holder name matching your registration / legal entity name","Full statement (no screenshots, crops or spreadsheets)"]}};
+const S={auth:"We received a report that the product(s) listed below may be inauthentic. To reactivate your listing, provide invoices or receipts from your supplier dated within the last 365 days. We cannot accept invoices that do not include the supplier's contact information.",
+toy:"Your listing has been removed under our children's product safety policy. Provide a Children's Product Certificate and test reports from a CPSC-accepted laboratory to reinstate this ASIN.",
+id:"We were unable to verify the information you provided. To continue selling, complete identity verification. Make sure the name on your bank statement matches the name on your seller account."};
+let type=null;
+function sample(k){document.getElementById('notice').value=S[k];decode();}
+function detect(t){t=t.toLowerCase();if(/child|toy|cpc|cpsc|safety|astm/.test(t))return'toy';if(/verif|identity|bank statement|video/.test(t))return'id';if(/inauthentic|authentic|invoice|supplier|counterfeit|supply chain/.test(t))return'auth';return null;}
+function deadline(t){const re=/(\d+)\s*(business\s*)?(day|days|hours)/ig;let m;while((m=re.exec(t))){const before=t.slice(Math.max(0,m.index-12),m.index).toLowerCase();if(!/last\s*$|past\s*$/.test(before))return m[0];}return null;}
+function redact(t){let n=0;const r=(re,rep)=>{t=t.replace(re,()=>{n++;return rep;});};r(/\b[A-Z0-9]{10}\b(?=[^a-z]|$)/g,'[ASIN]');r(/\b\d{3}-\d{7}-\d{7}\b/g,'[ORDER]');r(/[\w.+-]+@[\w-]+\.[\w.]+/g,'[EMAIL]');t=t.replace(/\b(Dear|Hello)\s+[^,\n]+,/g,(m,g)=>{n++;return g+' [SELLER],';});return {t,n};}
+function decode(){const el=document.getElementById('notice');const rd=redact(el.value);el.value=rd.t;window._red=rd.n;const t=el.value,l=document.getElementById('lang').value,o=document.getElementById('decoded');type=detect(t);
+if(!t.trim()){o.innerHTML='<p class="note">Paste a notice first.</p>';return;}
+if(!type){o.innerHTML='<p><span class="pill chk">Not sure</span>I can\'t tell what this notice is about. Version one covers authenticity, toy safety and identity verification. For other notices, ask an experienced consultant.</p>';return;}
+const d=T[type],dl=deadline(t);
+o.innerHTML=`${window._red?'<p class="note">Hidden '+window._red+' private detail(s) (ASINs, order numbers, emails, names). Nothing was sent anywhere.</p>':''}<p><b>${d.title[l]}</b></p><p>${d.means[l]}</p><p><b>Documents Amazon usually wants:</b></p><ul>${d.docs.map(x=>'<li>'+x+'</li>').join('')}</ul>${dl?'<p><b>Deadline mentioned:</b> '+dl+'</p>':'<p class="note">No deadline found in the text. Check the notice in Account Health.</p>'}<p class="note">Confidence: rule-based match on keywords. Always read the original notice.</p>`;
+document.getElementById('invCard').style.display=type==='auth'||!type?'block':'block';}
+function v(id){return document.getElementById(id).value.trim();}
+function fixable(){const s=v('src'),f=v('flag');let cls,title,txt;
+if(f==='s3'||f==='rel'||f==='many'){cls='fail';title='Get a human first';txt=f==='rel'?'Related-account cases depend on facts Amazon won\'t show you. An experienced consultant or lawyer is the safer route.':f==='s3'?'Section 3 and fraud cases are high stakes and often permanent. Talk to an experienced consultant or lawyer before you send anything.':'After several rejections, another self-written appeal can hurt. Get an expert review before the next one.';}
+else if(f==='ip'){cls='chk';title='Documents probably won\'t fix this';txt='Only the rights owner can withdraw an IP complaint. Contact them (Amazon gives their email in the notice). Sending invoices here is the most common wasted appeal. If you think the complaint is false, talk to a lawyer.';}
+else if(s==='retail'||s==='liq'){cls='fail';title='Documents probably won\'t fix this';txt='This doesn\'t mean your business is over. It means paperwork alone usually won\'t win this one: Amazon\'s invoice rules ask for a supplier it can verify as part of the brand\'s supply chain, and retail receipts, auction and liquidation purchases are almost always rejected for authenticity. Better invoices won\'t change that. Options: get a letter of authorization from the brand, switch to an authorized supplier for future stock, or get expert help.';}
+else if(s==='unsure'){cls='chk';title='Find out before you appeal';txt='Ask your supplier one question: "Can you show you buy directly from the brand, or give us a letter from the brand?" If they can\'t answer, Amazon probably can\'t verify them either. A supplier telling you they\'re legit isn\'t proof Amazon accepts.';}
+else if(s==='whole'){cls='chk';title='Maybe fixable';txt='Invoices alone may not be enough if Amazon can\'t verify your supplier is authorized. Ask the supplier for proof they buy from the brand, or ask the brand for a letter of authorization. Then check your invoices below.';}
+else{cls='pass';title='Likely fixable with documents';txt='Your sourcing is the kind Amazon accepts. The fix usually comes down to sending the right invoices. Check them below before you appeal.';}
+document.getElementById('fixres').innerHTML='<p><span class="pill '+cls+'">'+title+'</span>'+txt+'</p><p class="note">This is a rule-of-thumb check based on Amazon\'s published guidance and public cases. It can be wrong. When in doubt, ask an expert.</p>';}
+function checkInv(){const r=[];const add=(ok,txt,why)=>r.push({ok,txt,why});
+const dt=v('dtype');add(dt==='invoice','Completed, paid supplier invoice',dt==='proforma'?'Quotes and pro forma invoices are rejected. Ask the supplier for the final paid invoice.':dt==='receipt'?'Retail receipts usually fail. Amazon wants invoices from a manufacturer or authorized distributor.':dt==='self'?'Invoices you made yourself are rejected.':'');
+const ft=v('ftype');add(ft!=='Word / Excel','Accepted file type (PDF, JPG, PNG, GIF)','Editable Word or Excel files are rejected. Use the PDF from the supplier.');
+add(parseFloat(v('fsize')||0)<=10,'File is 10MB or smaller','Compress or rescan the file.');
+const nd=v('ndate'),id=v('idate');if(nd&&id){const days=(new Date(nd)-new Date(id))/864e5;add(days>=0&&days<=365,'Dated within 365 days before the notice',days<0?'The invoice is dated after the notice. Double check the date.':'This invoice is '+Math.round(days)+' days before the notice. Amazon wants invoices from the last 365 days.');}else add(null,'Dated within 365 days before the notice','Enter both dates to check.');
+add(!!v('sname'),'Supplier name','Missing. Ask the supplier for an invoice showing their legal name.');
+add(!!v('sphone'),'Supplier phone','Missing. Amazon may call to verify the supplier.');
+add(!!v('saddr'),'Supplier address','Missing.');
+add(!!v('sweb'),'Supplier website','Missing. Amazon uses it to verify the supplier exists.');
+const b=v('buyer').toLowerCase(),a=v('acct').toLowerCase();if(b&&a)add(b===a,'Buyer name matches your Seller Central business name','"'+v('buyer')+'" does not match "'+v('acct')+'". Ask the supplier to reissue it with your exact registered name.');else add(null,'Buyer name matches your Seller Central business name','Enter both names to check.');
+add(!!v('pid'),'Product identifiers on the invoice','Add UPC, model number or SKU so Amazon can match it to the listing.');
+const qi=parseFloat(v('qinv')),qs=parseFloat(v('qsold'));if(!isNaN(qi)&&!isNaN(qs))add(qi>=qs,'Quantity covers units sold plus stock',qi>=qs?'':'Invoice shows '+qi+' units but you sold or hold '+qs+'. Add more invoices that cover the difference.');else add(null,'Quantity covers units sold plus stock','Enter both numbers to check.');
+add(!document.getElementById('edited').checked,'Invoice is unaltered','Only prices may be hidden. Edited invoices can lead to permanent suspension. Use the original file.');
+const br=document.getElementById('brand').checked,lo=document.getElementById('loa').checked;if(br)add(lo,'Letter of authorization from the brand','Distributor invoices are often not enough. Ask the brand for an LOA naming your business.');
+const known=r.filter(x=>x.ok!==null),pass=known.filter(x=>x.ok).length;const failed=known.length-pass;
+document.getElementById('invres').innerHTML=`<p class="score">${pass} of ${known.length} rules passed</p>${failed?'<p><span class="pill fail">Don\'t submit yet</span>Fix the '+failed+' red item'+(failed>1?'s':'')+' first. A weak appeal can make the next review harder.</p>':''}<ul>${r.map(x=>`<li><span class="pill ${x.ok===null?'chk':x.ok?'pass':'fail'}">${x.ok===null?'check':x.ok?'pass':'fail'}</span>${x.txt}${x.why&&x.ok!==true?' <span class="note">· '+x.why+'</span>':''}</li>`).join('')}</ul><p class="note">Rules from Amazon's invoice requirements (Seller Central help GDQ9K277NYP6WNEW). Passing every rule doesn't guarantee Amazon accepts it; Amazon can still ask for more.</p>`;}
+function draft(){const st=v('story')||'[Describe what happened]';const fails=[...document.querySelectorAll('#invres .fail')].map(e=>e.parentElement.textContent.replace(/^fail/,'').split('·')[0].trim());
+const en=`Root cause:\n${st}\n\nWhat we have done:\n- Gathered paid invoices from our supplier, ${v('sname')||'[supplier]'}, dated within the last 365 days and covering units sold and in stock.\n- [Add any other step you actually took]\n\nWhat we will do to prevent this:\n- Buy only from manufacturers or authorized distributors and keep invoices for every shipment.\n- Check new listings and customer feedback weekly.\n- [Add any other step you will actually take]\n\nAttached: [list the documents you are attaching]`;
+const back=`Перевод для проверки (RU): Причина: ${st}. Что мы сделали: собрали оплаченные счета от поставщика за последние 365 дней. Как предотвратим: покупаем только у производителей или авторизованных дистрибьюторов, храним все счета, еженедельно проверяем отзывы.`;
+const risky=/(counterfeit|fake|we sold (a )?(fake|counterfeit)|our fault|we admit|not genuine|knock ?off|replica)/i.test(st);
+document.getElementById('draftres').innerHTML=`${risky?'<p><span class="pill fail">Careful</span>Your story uses words like "fake" or "our fault". Admitting something you can\'t prove, or that isn\'t true, can make Amazon treat it as confirmed. Describe facts only: who you bought from, what you checked, what you changed.</p>':''}${fails.length?'<p><span class="pill fail">Before sending</span>Your invoice still fails: '+fails.join('; ')+'. Fix these first.</p>':''}<p><b>English draft (edit every bracket, remove anything untrue):</b></p><div class="box">${en}</div><p><b>Translation back, so you can check what you're saying:</b></p><div class="box">${back}</div><p class="note">Version one uses a fixed template. The next version will use AI to tailor it to your notice and documents, with sources.</p>`;}
+function supplier(){const bn=v('acct')||'[your registered business name]';
+const en=`Hello, we are ${bn}, and we sell your products on Amazon. Amazon has asked us to show our purchase invoices. Could you please send the final paid invoice (not a quote) for our recent orders as a PDF? It needs: your company name, phone, address and website; our business name exactly as "${bn}"; the invoice date; product model or UPC; and quantities. Prices can be hidden. Thank you.`;
+const zh=`您好,我们是 ${bn},在亚马逊上销售贵公司的产品。亚马逊要求我们提供采购发票。请您提供我们最近订单的正式已付款发票(非报价单),PDF格式。发票需包含:贵公司名称、电话、地址和网站;我方公司名称(须完全为"${bn}");开票日期;产品型号或UPC;以及数量。价格可以隐藏。谢谢!`;
+document.getElementById('draftres').innerHTML=`<p><b>Supplier request (English):</b></p><div class="box">${en}</div><p><b>Same request in Chinese:</b></p><div class="box">${zh}</div><p class="note">Never ask a supplier to change dates or quantities. Ask only for the real invoice. If your Amazon deadline is close and the supplier hasn\'t answered, don\'t send a weak appeal to beat the clock. Get an expert to look at it first.</p>`;}
+</script></body></html>
